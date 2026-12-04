@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rifki Alamsyah | Finance &amp; Tax</title>
+<meta name="description" content="Portfolio of Rifki Alamsyah, Finance and Tax Specialist based in Jakarta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#000;
+  --ink:#f5f5f5;
+  --mute:#a3a3a3;
+  --line:#2a2a2a;
+  --panel:#121212;
+  --red:#e0202f;
+  --red-soft:#ff4d5a;
+  --head:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --body:'Instrument Sans','Segoe UI',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--black);color:var(--ink);font:400 1rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--red-soft);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+
+/* top bar */
+header{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:60px}
+.mark{font:800 1.05rem var(--head);text-decoration:none;display:flex;align-items:center;gap:10px}
+.mark i{width:12px;height:12px;background:var(--red);display:block;transform:rotate(45deg)}
+nav{display:flex;gap:22px;align-items:center}
+nav a{font-size:.92rem;color:var(--mute);text-decoration:none}
+nav a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{all:unset;cursor:pointer;font:600 .8rem var(--body);padding:4px 12px;border-radius:999px;color:var(--mute)}
+.lang button[aria-pressed="true"]{background:var(--red);color:#fff}
+.lang button:focus-visible{outline:2px solid var(--red-soft)}
+
+/* hero */
+.hero{padding:96px 0 72px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-120px;top:-60px;width:420px;height:420px;background:var(--red);transform:rotate(45deg);opacity:.14}
+.hero .wrap{position:relative}
+.role{color:var(--red-soft);font-weight:600;margin-bottom:14px}
+h1{font:800 clamp(2.8rem,8vw,5.2rem)/.95 var(--head);letter-spacing:-.03em;margin-bottom:28px}
+.sum{max-width:62ch;color:#d4d4d4;font-size:1.08rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-block;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:6px;border:1px solid var(--line);transition:background .2s,border-color .2s}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff}
+.btn.main:hover{background:var(--red-soft);border-color:var(--red-soft)}
+.btn:not(.main):hover{border-color:var(--ink)}
+.chans{margin-top:40px;color:var(--mute);font-size:.92rem}
+.chans b{color:var(--ink);font-weight:500}
+
+/* photo */
+.heroGrid{display:grid;grid-template-columns:1fr auto;gap:56px;align-items:center}
+.photo{position:relative;justify-self:end;width:240px;height:240px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 14%}
+.photo:after{content:"";position:absolute;inset:0;background:
+  linear-gradient(to top,#000 0%,rgba(0,0,0,.78) 28%,rgba(0,0,0,.25) 60%,rgba(0,0,0,.1) 100%),
+  linear-gradient(135deg,rgba(224,32,47,.28),rgba(224,32,47,0) 55%)}
+
+/* scroll fade */
+.js .fx{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.js .fx.in{opacity:1;transform:none}
+
+/* sections */
+section{padding:72px 0;border-bottom:1px solid var(--line)}
+h2{font:800 clamp(1.7rem,4vw,2.4rem)/1.1 var(--head);letter-spacing:-.02em;margin-bottom:8px}
+.lead{color:var(--mute);margin-bottom:36px;max-width:56ch}
+
+/* experience ledger */
+.ledger{border-top:1px solid var(--line)}
+.row{border-bottom:1px solid var(--line)}
+.row>button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:150px 1fr 24px;gap:16px;align-items:center;padding:20px 0}
+.row>button:focus-visible{outline:2px solid var(--red-soft);outline-offset:2px}
+.when{color:var(--mute);font-size:.9rem}
+.who strong{display:block;font:600 1.15rem var(--head)}
+.who span{color:var(--mute);font-size:.95rem}
+.plus{width:14px;height:14px;position:relative;justify-self:end}
+.plus:before,.plus:after{content:"";position:absolute;background:var(--red);left:0;top:6px;width:14px;height:2px;transition:transform .25s}
+.plus:after{transform:rotate(90deg)}
+.row.open .plus:after{transform:rotate(0)}
+.row:hover .who strong{color:var(--red-soft)}
+.body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.row.open .body{grid-template-rows:1fr}
+.body>div{overflow:hidden}
+.body ul{list-style:none;padding:0 0 24px 166px}
+.body li{position:relative;padding-left:18px;margin-bottom:8px;color:#d4d4d4;max-width:68ch}
+.body li:before{content:"";position:absolute;left:0;top:.7em;width:6px;height:6px;background:var(--red)}
+
+/* apps */
+.apps{border-top:1px solid var(--line)}
+.app{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.app strong{font:600 1.2rem var(--head);display:block}
+.app span{color:var(--mute)}
+.soon{border:1px solid var(--red);color:var(--red-soft);font-size:.82rem;font-weight:600;padding:4px 12px;border-radius:999px;white-space:nowrap}
+
+.try{background:var(--red);color:#fff;text-decoration:none;font-size:.88rem;font-weight:600;padding:7px 18px;border-radius:999px;white-space:nowrap;transition:background .2s}
+.try:hover{background:var(--red-soft)}
+
+/* skills */
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{border:1px solid var(--line);background:var(--panel);padding:8px 16px;border-radius:6px;font-size:.95rem;transition:border-color .2s,background .2s;cursor:default}
+.chips span:hover{border-color:var(--red);background:#1b0b0d}
+.sub{font:600 1.05rem var(--head);margin:36px 0 14px}
+.sub:first-of-type{margin-top:0}
+
+/* education */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.item{padding:0 0 22px;margin-bottom:22px;border-bottom:1px solid var(--line)}
+.item:last-child{border:0;margin:0;padding:0}
+.item strong{display:block;font:600 1.1rem var(--head)}
+.item small{display:block;color:var(--red-soft);margin:2px 0 6px;font-size:.88rem}
+.item p{color:#d4d4d4;font-size:.96rem}
+
+footer{padding:64px 0 80px}
+footer h2{margin-bottom:20px}
+.contact{display:flex;flex-wrap:wrap;gap:12px}
+.fine{margin-top:48px;color:var(--mute);font-size:.85rem}
+
+@media(max-width:720px){
+  nav a{display:none}
+  .row>button{grid-template-columns:1fr 24px}
+  .when{grid-column:1/-1;order:-1;margin-bottom:-8px}
+  .body ul{padding-left:0}
+  .two{grid-template-columns:1fr;gap:40px}
+  .hero{padding-top:64px}
+  .heroGrid{grid-template-columns:1fr;gap:40px}
+  .photo{justify-self:start;width:200px;height:200px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.js .fx{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="mark" href="#top"><i></i>Rifki Alamsyah</a>
+    <nav>
+      <a href="#experience" data-t="nav_exp"></a>
+      <a href="#apps" data-t="nav_apps"></a>
+      <a href="#skills" data-t="nav_skills"></a>
+      <a href="#contact" data-t="nav_contact"></a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="id" aria-pressed="false">ID</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap heroGrid">
+    <div class="heroText">
+    <p class="role" data-t="role"></p>
+    <h1>Rifki<br>Alamsyah</h1>
+    <p class="sum" data-t="summary"></p>
+    <div class="cta">
+      <a class="btn main" href="mailto:rifkialamsyah001@gmail.com" data-t="btn_mail"></a>
+      <a class="btn" href="https://drive.google.com/uc?export=download&amp;id=1mxjT0MKtkDpkC36ihsQuRweYvop0UDo6" target="_blank" rel="noopener" data-t="btn_cv"></a>
+      <a class="btn" href="https://www.linkedin.com/in/rifki-alamsyah" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://wa.me/6281558031998" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <p class="chans"><span data-t="channels"></span> <b>TikTok Shop, Shopee, Tokopedia, Lazada</b></p>
+    </div>
+    <figure class="photo"><img src="foto.jpg" alt="Rifki Alamsyah" width="800" height="830"></figure>
+  </div>
+</div>
+
+<section id="experience">
+  <div class="wrap">
+    <h2 data-t="exp_h"></h2>
+    <p class="lead" data-t="exp_lead"></p>
+    <div class="ledger" id="ledger"></div>
+  </div>
+</section>
+
+<section id="apps">
+  <div class="wrap">
+    <h2 data-t="apps_h"></h2>
+    <p class="lead" data-t="apps_lead"></p>
+    <div class="apps">
+      <div class="app"><div><strong>ZyraERP</strong><span data-t="app1"></span></div><a class="try" href="demo/zyraerp/" target="_blank" rel="noopener" data-t="try"></a></div>
+      <div class="app"><div><strong>ZyraPOS</strong><span data-t="app2"></span></div><a class="try" href="demo/zyrapos/" target="_blank" rel="noopener" data-t="try"></a></div>
+      <div class="app"><div><strong>Money Tracker</strong><span data-t="app3"></span></div><em class="soon" data-t="soon"></em></div>
+      <div class="app"><div><strong data-t="app4n"></strong><span data-t="app4"></span></div><em class="soon" data-t="soon"></em></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2 data-t="skills_h"></h2>
+    <p class="lead" data-t="skills_lead"></p>
+    <h3 class="sub" data-t="tools_h"></h3>
+    <div class="chips"><span>Microsoft Excel</span><span>Accurate</span><span>Zahir</span><span>Xero</span><span>Odoo</span><span>Coretax</span></div>
+    <h3 class="sub" data-t="areas_h"></h3>
+    <div class="chips" id="areas"></div>
+  </div>
+</section>
+
+<section id="edu">
+  <div class="wrap two">
+    <div>
+      <h2 data-t="edu_h"></h2>
+      <p class="lead" data-t="edu_lead"></p>
+      <div class="item"><strong data-t="deg"></strong><small>Universitas 17 Agustus 1945 Semarang, 2017–2021</small><p data-t="gpa"></p></div>
+      <div class="item"><strong data-t="award_n"></strong><small>2020</small><p data-t="award_d"></p></div>
+    </div>
+    <div>
+      <h2 data-t="org_h"></h2>
+      <p class="lead" data-t="org_lead"></p>
+      <div class="item"><strong data-t="org1_n"></strong><small>Tax Center Universitas 17 Agustus 1945 Semarang, 2019</small><p data-t="org1_d"></p></div>
+      <div class="item"><strong data-t="org2_n"></strong><small>Tax Center Central Java 1, 2020</small><p data-t="org2_d"></p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2 data-t="contact_h"></h2>
+    <div class="contact">
+      <a class="btn" href="https://drive.google.com/uc?export=download&amp;id=1mxjT0MKtkDpkC36ihsQuRweYvop0UDo6" target="_blank" rel="noopener" data-t="btn_cv"></a>
+      <a class="btn main" href="mailto:rifkialamsyah001@gmail.com">rifkialamsyah001@gmail.com</a>
+      <a class="btn" href="https://wa.me/6281558031998" target="_blank" rel="noopener">+62 815-5803-1998</a>
+      <a class="btn" href="https://www.linkedin.com/in/rifki-alamsyah" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <p class="fine" data-t="fine"></p>
+  </div>
+</footer>
+
+<script>
+const T = {
+  id:{
+    nav_exp:"Pengalaman",nav_apps:"Aplikasi",nav_skills:"Keahlian",nav_contact:"Kontak",
+    role:"Finance & Tax Specialist, Jakarta",
+    summary:"Lebih dari 5 tahun mengurus keuangan, perpajakan, dan akuntansi di bidang retail, logistik, dan keuangan digital. Terbiasa mengelola anggaran, menjaga kepatuhan pajak, dan menyusun laporan keuangan yang akurat.",
+    btn_mail:"Kirim email",btn_cv:"Unduh CV",channels:"Data penjualan yang dikelola:",
+    exp_h:"Pengalaman kerja",exp_lead:"Klik tiap baris untuk melihat apa saja yang dikerjakan.",
+    apps_h:"Aplikasi buatan sendiri",apps_lead:"Alat bantu bisnis dan keuangan yang saya bangun sendiri. Demo ZyraERP dan ZyraPOS sudah bisa dicoba (pakai data contoh), yang lain menyusul.",
+    soon:"Segera hadir",try:"Coba demo",
+    app1:"Aplikasi mini ERP untuk akuntansi dan inventory.",
+    app2:"Aplikasi kasir (point of sale) untuk warung dan toko kecil.",
+    app3:"Aplikasi pencatat pemasukan dan pengeluaran.",
+    app4n:"Aplikasi Perhitungan PPh",app4:"Menghitung Pajak Penghasilan dengan cepat.",
+    skills_h:"Keahlian",skills_lead:"Software yang dikuasai dan bidang yang biasa dikerjakan.",
+    tools_h:"Software",areas_h:"Bidang kerja",
+    edu_h:"Pendidikan",edu_lead:"Akuntansi, dengan fokus ke perpajakan.",
+    deg:"Sarjana Akuntansi",gpa:"IPK 3,63 dari 4,00.",
+    award_n:"Penghargaan KIBM",award_d:"Ketua tim di Kompetisi Inovasi Bisnis Mahasiswa Indonesia 2020 (Kemendikbud). Penghargaan dari Pusat Prestasi Nasional (Puspresnas).",
+    org_h:"Organisasi",org_lead:"Kepemimpinan di komunitas pajak kampus.",
+    org1_n:"Ketua",org1_d:"Memimpin seluruh divisi dan membangun kerja sama dengan lembaga luar, termasuk Direktorat Jenderal Pajak.",
+    org2_n:"Project Leader",org2_d:"Memimpin proyek bersama Direktorat Jenderal Pajak dan mengelola lebih dari 100 peserta dari beberapa universitas.",
+    contact_h:"Mari ngobrol",fine:"Portofolio ini masih dalam pengembangan.",
+    areas:["Penganggaran","Arus kas","Kepatuhan pajak (PPh, PPN)","Laporan keuangan","Rekonsiliasi","Data penjualan e-commerce","Audit internal"]
+  },
+  en:{
+    nav_exp:"Experience",nav_apps:"Apps",nav_skills:"Skills",nav_contact:"Contact",
+    role:"Finance & Tax Specialist, Jakarta",
+    summary:"Over 5 years handling finance, taxation and accounting across retail, logistics and digital finance. Experienced in managing budgets, keeping tax compliance in order, and delivering accurate financial reports.",
+    btn_mail:"Send an email",btn_cv:"Download CV",channels:"Sales data managed:",
+    exp_h:"Work experience",exp_lead:"Click a row to see what was covered in each role.",
+    apps_h:"Apps I built",apps_lead:"Business and finance tools I built myself. The ZyraERP and ZyraPOS demos are ready to try (sample data), the rest are on the way.",
+    soon:"Coming soon",try:"Try demo",
+    app1:"A mini ERP for accounting and inventory.",
+    app2:"A point of sale (cashier) app for small shops and stalls.",
+    app3:"An app to record and track income and expenses.",
+    app4n:"Income Tax Calculator",app4:"Calculate Indonesian income tax (PPh) quickly.",
+    skills_h:"Skills",skills_lead:"Software I work with and the areas I usually cover.",
+    tools_h:"Software",areas_h:"Areas of work",
+    edu_h:"Education",edu_lead:"Accounting, with a focus on taxation.",
+    deg:"Bachelor of Accounting",gpa:"GPA 3.63 out of 4.00.",
+    award_n:"KIBM Award",award_d:"Team leader at the 2020 Indonesian Student Business Innovation Competition (Ministry of Education). Recognized by the National Achievement Center (Puspresnas).",
+    org_h:"Organizations",org_lead:"Leadership in the campus tax community.",
+    org1_n:"President (Chairman)",org1_d:"Led all divisions and built partnerships with outside institutions, including the Directorate General of Taxes.",
+    org2_n:"Project Leader",org2_d:"Led a project with the Directorate General of Taxes and managed 100+ participants across several universities.",
+    contact_h:"Let's talk",fine:"This portfolio is still being developed.",
+    areas:["Budgeting","Cash flow","Tax compliance (income tax, VAT)","Financial reporting","Reconciliation","E-commerce sales data","Internal audit"]
+  }
+};
+
+const JOBS = [
+  {when:"Oct 2024 – Now",co:"PT Byblank Apparel Indonesia",
+   role:{id:"Finance & Tax Specialist",en:"Finance & Tax Specialist"},
+   pts:{id:["Menyusun dan mengelola anggaran tahunan dan bulanan sesuai strategi bisnis","Mengelola arus kas dan membuat proyeksi jangka pendek dan panjang","Menghitung, melaporkan, dan membayar pajak (PPh, PPN, pemotongan pajak) sesuai aturan","Mengelola dan menganalisis data penjualan TikTok Shop, Shopee, Tokopedia, dan Lazada","Memeriksa invoice, pembayaran, dan laporan keuangan, serta menyimpan dokumen untuk audit dan pajak"],
+        en:["Built and managed annual and monthly budgets aligned with business strategy","Managed cash flow and prepared short and long-term projections","Calculated, reported and paid taxes (income tax, VAT, withholding tax) in line with regulations","Managed and analyzed sales data from TikTok Shop, Shopee, Tokopedia and Lazada","Verified invoices, payments and reports, and kept documents ready for audit and tax filing"]}},
+  {when:"May – Oct 2024",co:"PT Koperasi Sigap Nusantara (Astra Group)",
+   role:{id:"Head of Finance & Accounting",en:"Head of Finance & Accounting"},
+   pts:{id:["Mereview dan mengawasi seluruh transaksi di divisi keuangan dan akuntansi","Mempresentasikan laporan keuangan kepada manajemen dan pemangku kepentingan","Memantau arus kas dan likuiditas, serta menganalisis keuangan untuk keputusan manajemen","Memimpin dan mengembangkan tim keuangan dan akuntansi","Menyusun anggaran dan rencana keuangan perusahaan"],
+        en:["Reviewed and supervised all transactions in the finance and accounting division","Presented financial reports to management and stakeholders","Monitored cash flow and liquidity, and ran financial analysis for management decisions","Led and developed the finance and accounting team","Prepared company budgets and financial plans"]}},
+  {when:"Dec 2022 – May 2024",co:"PT InfraDigital Nusantara",
+   role:{id:"Finance & Tax Officer",en:"Finance & Tax Officer"},
+   pts:{id:["Mengurus perhitungan, pembayaran, dan pelaporan pajak (PPN, PPh, pemotongan pajak)","Menyusun laporan keuangan dan mencatat transaksi di Accurate Online","Menerbitkan invoice dan faktur pajak","Rekonsiliasi pembayaran pelanggan dan kas kecil"],
+        en:["Handled tax calculation, payment and reporting (VAT, income tax, withholding tax)","Prepared financial statements and recorded transactions in Accurate Online","Issued invoices and tax invoices","Reconciled customer payments and petty cash"]}},
+  {when:"May 2021 – Dec 2022",co:"PT Hutama Semesta Logistics, Semarang",
+   role:{id:"Staf Akuntansi",en:"Accounting Staff"},
+   pts:{id:["Menyusun laporan keuangan dan mengevaluasi anggaran serta kinerja keuangan","Mencatat jurnal, mengelola piutang dan hutang usaha","Melakukan audit internal dan rekonsiliasi","Memperbaiki proses keuangan agar lebih efisien"],
+        en:["Prepared financial reports and evaluated budgets and financial performance","Recorded journal entries and managed receivables and payables","Ran internal audits and reconciliations","Improved finance processes for better efficiency"]}},
+  {when:"Feb – Apr 2019",co:"KPP Pratama Semarang Tengah 1",
+   role:{id:"Relawan Pajak (Magang)",en:"Tax Volunteer (Internship)"},
+   pts:{id:["Membantu wajib pajak melaporkan SPT Tahunan PPh","Melayani konsultasi 1 sampai 25 wajib pajak setiap hari","Menyelesaikan 72 jam kerja di layanan perpajakan"],
+        en:["Helped taxpayers file their annual income tax returns","Gave consultations to 1 to 25 taxpayers every day","Completed 72 working hours in tax services"]}}
+];
+
+let lang = 'en';
+try { lang = localStorage.getItem('lang') || ((navigator.language||'').toLowerCase().startsWith('id') ? 'id' : 'en'); } catch(e){ lang = (navigator.language||'').toLowerCase().startsWith('id') ? 'id' : 'en'; }
+
+const ledger = document.getElementById('ledger');
+const openSet = new Set([0]);
+
+function renderLedger(){
+  ledger.innerHTML = '';
+  JOBS.forEach((j,i)=>{
+    const row = document.createElement('div');
+    row.className = 'row' + (openSet.has(i) ? ' open' : '');
+    const bodyId = 'job'+i;
+    row.innerHTML =
+      '<button type="button" aria-expanded="'+openSet.has(i)+'" aria-controls="'+bodyId+'">'+
+        '<span class="when">'+j.when+'</span>'+
+        '<span class="who"><strong>'+j.role[lang]+'</strong><span>'+j.co+'</span></span>'+
+        '<span class="plus" aria-hidden="true"></span>'+
+      '</button>'+
+      '<div class="body" id="'+bodyId+'"><div><ul>'+j.pts[lang].map(p=>'<li>'+p+'</li>').join('')+'</ul></div></div>';
+    row.querySelector('button').addEventListener('click',()=>{
+      const open = row.classList.toggle('open');
+      row.querySelector('button').setAttribute('aria-expanded', open);
+      open ? openSet.add(i) : openSet.delete(i);
+    });
+    ledger.appendChild(row);
+  });
+}
+
+function setLang(l){
+  lang = l;
+  try { localStorage.setItem('lang', l); } catch(e){}
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-t]').forEach(el=>{ el.textContent = T[l][el.dataset.t]; });
+  document.getElementById('areas').innerHTML = T[l].areas.map(a=>'<span>'+a+'</span>').join('');
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.lang===l));
+  renderLedger();
+}
+
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+setLang(lang);
+
+document.documentElement.classList.add('js');
+const targets = document.querySelectorAll('main section .wrap, footer .wrap');
+targets.forEach(el=>el.classList.add('fx'));
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(e=>e.target.classList.toggle('in', e.isIntersecting));
+  },{threshold:0.08});
+  targets.forEach(el=>io.observe(el));
+} else {
+  targets.forEach(el=>el.classList.add('in'));
+}
+</script>
+</body>
+</html>
